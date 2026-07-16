@@ -74,25 +74,31 @@ Gate checklist for the Commonplace build. Items are checked only when evidence
 - [x] @font-face with font-display: swap in app.css, plus full token layer
 - [x] Commit `phase 3: …`
 
-## Phase 4 — UI
-- [ ] Hash routes: #/, #/library, #/book/:key, #/import, #/settings
-- [ ] Quote screen: centered quote, title—author bottom, tap/swipe-left next,
+## Phase 4 — UI — DONE
+- [x] Hash routes: #/, #/library, #/book/:key, #/import, #/settings
+      (+#/onboarding); navigation vs in-place re-render distinguished
+- [x] Quote screen: centered quote, title—author bottom, tap/swipe-left next,
       type tiers + truncate/More, action row (copy, share+fallback, star, hide)
-- [ ] Hide = instant with undo toast
-- [ ] Filter bottom sheet: All / Favorites / books with counts, multi-toggle,
-      persisted, cycle rebuilds
-- [ ] Library: book list → detail by location.start; diacritic-insensitive search
-- [ ] Import: file input + drag-drop + paste fallback; report format
-      `+38 new · 6 merged · 3 clipping-limit skipped` + per-book; backup nudge
-- [ ] Settings: theme, export/restore backup, storage estimate, about
-- [ ] Onboarding: standalone detection, A2HS instructions with why
-      (separate storage), tab import soft-warned not blocked
-- [ ] Empty states directive; a11y floor (focus, aria-labels, 44px, motion)
-- [ ] window.__seedForTests gated to localhost/127.0.0.1
-- [ ] Smoke test at 390×844 (Playwright or written manual checklist):
-      seed, quote renders, advance ×2, filter toggle, search, light+dark
-      screenshots reviewed against DESIGN.md; evidence pasted
-- [ ] Commit `phase 4: …`
+- [x] Hide = instant with undo toast
+- [x] Filter bottom sheet: All / Favorites / books with counts, multi-toggle,
+      persisted, cycle rebuilds; focus preserved across re-renders
+- [x] Library: book list → detail by location.start; diacritic-insensitive
+      search (verified with IMPÉDIMENT → impediment)
+- [x] Import: file input + drag-drop + paste fallback; report format
+      `+N new · M merged · K clipping-limit skipped` + per-book; backup nudge
+- [x] Settings: theme seg control, export/restore backup, storage estimate,
+      persist status line, about
+- [x] Onboarding: standalone detection, A2HS instructions with share glyph
+      and the separate-storage why; tab import soft-warned not blocked
+- [x] Empty states directive; a11y floor (focus-visible, aria-labels/pressed,
+      44px targets, reduced-motion kills swipe + transitions)
+- [x] window.__seedForTests gated to localhost/127.0.0.1
+- [x] Playwright smoke at 390×844: 14/14 checks (onboarding install-first,
+      seed 5, quote renders, advance ×2 distinct, filter toggle + narrowed
+      pool, 4 books, search + folding, reading order, import affordances);
+      6 screenshots reviewed against DESIGN.md → fixed sun-like gear icon and
+      webkit-blue search-cancel button
+- [x] Commit `phase 4: …`
 
 ## Phase 5 — PWA and iOS integration
 - [ ] manifest.webmanifest: names, standalone, DESIGN.md colors, 192/512 +

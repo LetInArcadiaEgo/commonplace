@@ -14,7 +14,12 @@
       "Bash(python3 -c \"import fontTools; print\\('fonttools', fontTools.version\\)\")",
       "Bash(pip3 --version)",
       "Bash(curl -s -A 'Mozilla/5.0 \\(Macintosh; Intel Mac OS X 10_15_7\\) AppleWebKit/537.36 \\(KHTML, like Gecko\\) Chrome/126.0 Safari/537.36' 'https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=swap' -o /private/tmp/claude-501/-Users-saad-Code-commonplace/ac447db1-36b5-48cb-9891-8ae6ad43a4a9/scratchpad/literata.css)",
-      "Bash(node /private/tmp/claude-501/-Users-saad-Code-commonplace/ac447db1-36b5-48cb-9891-8ae6ad43a4a9/scratchpad/contrast.mjs '[ *)"
+      "Bash(node /private/tmp/claude-501/-Users-saad-Code-commonplace/ac447db1-36b5-48cb-9891-8ae6ad43a4a9/scratchpad/contrast.mjs '[ *)",
+      "Bash(perl -i -pe 's/\\\\.replace\\\\\\(\\\\/\\\\[.{1,4}\\\\]\\\\/g, ...\\\\\\)\\\\.toLowerCase/.replace\\(\\\\/[\\\\\\\\u0300-\\\\\\\\u036f]\\\\/g, \"\"\\).toLowerCase/ if /normalize/../toLowerCase/' public/js/store.js)",
+      "Bash(python3 -)",
+      "Bash(npx --no-install playwright --version)",
+      "Read(//Users/saad/Library/Caches/ms-playwright/**)",
+      "Bash(node smoke.mjs)"
     ]
   }
 }
