@@ -8,7 +8,9 @@
       "Bash(xxd /Users/saad/Code/commonplace/fixtures/MyClippings.sample.txt)",
       "Bash(git init *)",
       "Bash(git add *)",
-      "Bash(git commit -m 'phase 0: scaffold, gitignore, docs, and full-coverage Kindle fixture *)"
+      "Bash(git commit -m 'phase 0: scaffold, gitignore, docs, and full-coverage Kindle fixture *)",
+      "Bash(node --test tests/)",
+      "Bash(node scripts/inspect.mjs fixtures/MyClippings.sample.txt)"
     ]
   }
 }

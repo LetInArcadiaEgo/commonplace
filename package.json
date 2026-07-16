@@ -1,0 +1,8 @@
+{
+  "name": "commonplace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/"
+  }
+}

@@ -4,40 +4,42 @@ Gate checklist for the Commonplace build. Items are checked only when evidence
 (actual command output) has been produced in-session. Full phase specs live in
 `build-prompt.md`; this file is how a fresh session resumes.
 
-## Phase 0 — Scaffold and fixtures
-- [ ] Tree matches build-prompt layout (public/, tests/, fixtures/, scripts/)
-- [ ] git init done; .gitignore covers node_modules, screenshots/, .DS_Store
-- [ ] CLAUDE.md written, under 40 lines
-- [ ] Fixture has UTF-8 BOM at file start (byte evidence)
-- [ ] Fixture uses CRLF line endings throughout
-- [ ] Fixture has four books
-- [ ] Fixture: title with internal parentheses (Ghalib … (Annotated))
-- [ ] Fixture: author written `(Tolstoy, Leo)`
-- [ ] Fixture: entry with `page N | Location A-B`
-- [ ] Fixture: entry with `Location` only (no page)
-- [ ] Fixture: one multi-line highlight body
-- [ ] Fixture: one `Your Note` entry
-- [ ] Fixture: one `Your Bookmark` entry
-- [ ] Fixture: clipping-limit entry with canonical body
-- [ ] Fixture: overlapping-location re-edited pair (later text longer)
-- [ ] Fixture: one exact duplicate entry
-- [ ] Fixture: one entry with an empty body
-- [ ] Initial commit `phase 0: …`
+## Phase 0 — Scaffold and fixtures — DONE (commit 883ddfc)
+- [x] Tree matches build-prompt layout (public/, tests/, fixtures/, scripts/)
+- [x] git init done; .gitignore covers node_modules, screenshots/, .DS_Store
+- [x] CLAUDE.md written, under 40 lines (31 lines)
+- [x] Fixture has UTF-8 BOM at file start (xxd: efbbbf)
+- [x] Fixture uses CRLF line endings throughout (56/56 lines)
+- [x] Fixture has four books (grep unique title lines = 4)
+- [x] Fixture: title with internal parentheses (Ghalib … (Annotated))
+- [x] Fixture: author written `(Tolstoy, Leo)`
+- [x] Fixture: entry with `page N | Location A-B` (6 lines match)
+- [x] Fixture: entry with `Location` only (no page) (5 lines match)
+- [x] Fixture: one multi-line highlight body (Ghalib couplet)
+- [x] Fixture: one `Your Note` entry
+- [x] Fixture: one `Your Bookmark` entry
+- [x] Fixture: clipping-limit entry with canonical body
+- [x] Fixture: overlapping-location re-edited pair (1523-1525 / 1523-1527)
+- [x] Fixture: one exact duplicate entry (impediment quote ×2)
+- [x] Fixture: one entry with an empty body (page 70 / Location 850-851)
+- [x] Initial commit `phase 0: …` (883ddfc)
 
-## Phase 1 — Parser (TDD)
-- [ ] tests/parser.test.js covers every fixture case
-- [ ] Tests shown failing first (node --test output pasted)
-- [ ] Tests shown passing after implementation (output pasted)
-- [ ] parser.js: BOM strip, CRLF normalize, split on `==========`
-- [ ] Author = last parenthetical; titles with internal parens survive
-- [ ] Type detection: Highlight / Note / Bookmark; page optional;
-      `Location A-B` or `Location A`; date → ISO, rawDate kept on failure
-- [ ] Bodies: preserved newlines; clipping-limit and empty counted + dropped;
+## Phase 1 — Parser (TDD) — DONE
+- [x] tests/parser.test.js covers every fixture case (18 tests)
+- [x] Tests shown failing first (import failure against stub, pass 0 fail 1)
+- [x] Tests shown passing after implementation (18 pass, 0 fail)
+- [x] parser.js: BOM strip, CRLF normalize, split on `==========`
+- [x] Author = last parenthetical; titles with internal parens survive
+- [x] Type detection: Highlight / Note / Bookmark; page optional;
+      `Location A-B` or `Location A`; date → naive ISO via explicit regex
+      (Safari Date.parse too strict to rely on), rawDate kept on failure
+- [x] Bodies: preserved newlines; clipping-limit and empty counted + dropped;
       unrecognized retained raw; parser never throws
-- [ ] id = 64-bit FNV-1a hex of title|author|start-end|text (inline impl)
-- [ ] bookKey = lowercased whitespace-collapsed `title|author`
-- [ ] scripts/inspect.mjs prints totals/per-book/skipped; fixture output pasted
-- [ ] Commit `phase 1: …`
+- [x] id = 64-bit FNV-1a hex of title|author|start-end|text (inline, BigInt)
+- [x] bookKey = lowercased whitespace-collapsed `title|author`
+- [x] scripts/inspect.mjs prints totals/per-book/skipped; fixture output sane
+      (11 entries, 7 highlights / 4 books, 1 note, 1/1/1 skipped, 0 unrecognized)
+- [x] Commit `phase 1: …`
 
 ## Phase 2 — Data and logic layer (TDD)
 - [ ] dedupe.js: exact id skip tested
@@ -119,4 +121,9 @@ Gate checklist for the Commonplace build. Items are checked only when evidence
 ## Decisions and deviations
 - 2026-07-15: Name locked as Commonplace; favorites+hide IN v1; typed notes
   parsed and stored, not displayed (v2). Per build-prompt resolutions.
+- 2026-07-15: Added root package.json with only {"type":"module"} + test
+  script so node --test treats tests/*.js as ESM. Not a dependency; nothing
+  in public/ references it.
+- 2026-07-15: addedAt is naive local ISO ("2025-03-04T23:12:45", no zone) —
+  parsed by explicit regex because Safari's Date.parse rejects Kindle's format.
 - (log further decisions here as they happen)
