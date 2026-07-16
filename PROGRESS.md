@@ -100,21 +100,31 @@ Gate checklist for the Commonplace build. Items are checked only when evidence
       webkit-blue search-cancel button
 - [x] Commit `phase 4: …`
 
-## Phase 5 — PWA and iOS integration
-- [ ] manifest.webmanifest: names, standalone, DESIGN.md colors, 192/512 +
-      maskable icons
-- [ ] Icon SVG master (paper square, Literata C, yellow stroke); 180/192/512/
-      maskable PNGs generated and committed
-- [ ] index.html head: viewport-fit=cover, apple-touch-icon, apple metas,
-      per-scheme theme-color
-- [ ] CSS: 100dvh, safe-area insets, touch-action manipulation, no tap flash
-- [ ] sw.js: versioned cache, full-shell precache, cache-first same-origin,
-      activate cleanup, update toast → SKIP_WAITING
-- [ ] Precache list matches every file in public/ (script-verified, pasted)
-- [ ] Offline reload works (Playwright setOffline or documented manual check)
-- [ ] storage.persist() after first import; result surfaced in Settings
-- [ ] Lighthouse installability if available
-- [ ] Commit `phase 5: …`
+## Phase 5 — PWA and iOS integration — DONE
+- [x] manifest.webmanifest: names, standalone, DESIGN.md colors, 192/512 +
+      maskable icons, description, scope
+- [x] Icon SVG master (paper square, Literata C, one yellow stroke);
+      180/192/512/maskable PNGs rasterized via Playwright + self-hosted
+      woff2 (full-bleed squares — no black corners under iOS masking)
+- [x] index.html head: viewport-fit=cover, apple-touch-icon, apple-mobile-
+      web-app metas, per-scheme theme-color, SVG favicon
+- [x] CSS: 100dvh, safe-area insets, touch-action manipulation, no tap flash
+      (all present in app.css since Phase 4)
+- [x] sw.js: commonplace-v1 cache, full-shell precache, cache-first
+      same-origin, activate cleanup, SKIP_WAITING message; app.js shows
+      "Update ready — Reload" toast; first-visit claim does NOT reload
+- [x] Precache list matches every file in public/ — scripts/verify-precache.mjs
+      PASS (27 files on disk = 27 entries + './')
+- [x] Offline reload works: Playwright setOffline(true) → reload renders,
+      28 cache entries, Literata loads from cache
+- [x] storage.persist() requested after first successful import
+      (commonplace:imported event); outcome surfaced in Settings
+- [x] Lighthouse: current major needs Node ≥20.10 (this env: 20.6.1);
+      ran lighthouse@11.7.1 instead → PWA category score 1.0
+      (installable-manifest, maskable-icon, splash-screen, themed-omnibox,
+      content-width, viewport all pass)
+- [x] Smoke suite re-run after SW wiring: 14/14
+- [x] Commit `phase 5: …`
 
 ## Phase 6 — Adversarial review, README, deploy
 - [ ] Fresh-context review (PRD + build prompt + code only); real findings fixed
@@ -141,4 +151,11 @@ Gate checklist for the Commonplace build. Items are checked only when evidence
   woff2 (~396KB each); took the latin-subset variable woff2 from Google
   Fonts' own served files instead (~110KB each, same upstream project,
   same OFL). Dev-time download only; runtime is fully self-hosted.
+- 2026-07-15: Icon PNGs rasterized with Playwright/Chromium loading the
+  self-hosted Literata woff2 (rsvg/ImageMagick would need the font installed
+  system-wide). Recipe mirrors public/icons/icon.svg; regenerate with the
+  session script if the master changes.
+- 2026-07-15: Lighthouse latest incompatible with Node 20.6.1 (import
+  attributes); pinned lighthouse@11.7.1 for the audit — also the last major
+  with the PWA category (removed in v12).
 - (log further decisions here as they happen)

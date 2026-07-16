@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Icon master: book paper, a Literata "C", one highlighter stroke.
+       PNGs are rasterized from the same recipe (scripts note in PROGRESS.md).
+       Full-bleed square: iOS and maskable displays apply their own corners. -->
+  <style>
+    @font-face {
+      font-family: 'Literata';
+      src: url('../fonts/Literata-var-latin.woff2') format('woff2');
+      font-weight: 200 900;
+    }
+  </style>
+  <rect width="512" height="512" fill="#F3EFE6"/>
+  <text x="252" y="278" text-anchor="middle" dominant-baseline="central"
+        font-family="Literata, 'Iowan Old Style', Georgia, serif"
+        font-weight="640" font-size="368" fill="#262119">C</text>
+  <rect x="-30" y="208" width="572" height="96" rx="46" fill="#F2D64B"
+        opacity="0.85" transform="rotate(-3 256 256)"
+        style="mix-blend-mode:multiply"/>
+</svg>
