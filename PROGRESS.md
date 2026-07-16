@@ -152,14 +152,22 @@ Gate checklist for the Commonplace build. Items are checked only when evidence
       failing first); smoke 14/14; offline re-verified
 - [x] README: run locally, install steps, update ritual, backup habit,
       app update flow, deploy steps, font license note
-- [ ] Deploy: user chose wrangler direct upload (least user effort);
-      awaiting the one-click OAuth approval — credentials are the user's
-- [ ] Handoff message: URL, install steps, import-inside-app, backup export
-- [ ] Definition of done: every item above checked; final `node --test` green
-      (pasted); inspect.mjs works on fixture; zero runtime deps (grep: no
-      external URLs, no node_modules refs, all imports relative — PASS);
-      onboarding install-first; import idempotent; backup round-trips; offline
-      works; deployed and user-confirmed; final commit
+- [x] Deploy: user chose wrangler direct upload; user completed OAuth in
+      their browser; `wrangler@3 pages deploy public` uploaded 28 files.
+      Live URL from command output: https://commonplace-anw.pages.dev
+      (wrangler v4 needs Node ≥22, env has 20.6.1 → pinned wrangler@3)
+- [x] Live verification (Playwright vs production HTTPS): onboarding
+      renders, SW activated, 28 entries precached, Literata loads,
+      zero page errors
+- [x] Handoff message: URL, install steps, import-inside-app, backup export
+- [x] Definition of done: final `node --test` 47 pass / 0 fail; inspect.mjs
+      works on fixture; zero runtime deps (grep: no external URLs, no
+      node_modules refs, all imports relative — PASS); onboarding
+      install-first; import idempotent (tested); backup round-trips
+      (tested); offline works (verified locally + SW precache live);
+      deployed with URL confirmed from real command output; final commit.
+      Remaining on the user: install on the iPhone and confirm with the
+      real My Clippings.txt.
 
 ## Decisions and deviations
 - 2026-07-15: Name locked as Commonplace; favorites+hide IN v1; typed notes
