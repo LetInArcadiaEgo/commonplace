@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git -C /Users/saad/Code/commonplace status)",
+      "Bash(node /private/tmp/claude-501/-Users-saad-Code-commonplace/ac447db1-36b5-48cb-9891-8ae6ad43a4a9/scratchpad/gen-fixture.mjs fixtures/MyClippings.sample.txt)",
+      "Bash(xxd fixtures/MyClippings.sample.txt)",
+      "Bash(node /private/tmp/claude-501/-Users-saad-Code-commonplace/ac447db1-36b5-48cb-9891-8ae6ad43a4a9/scratchpad/gen-fixture.mjs /Users/saad/Code/commonplace/fixtures/MyClippings.sample.txt)",
+      "Bash(xxd /Users/saad/Code/commonplace/fixtures/MyClippings.sample.txt)",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git commit -m 'phase 0: scaffold, gitignore, docs, and full-coverage Kindle fixture *)"
+    ]
+  }
+}

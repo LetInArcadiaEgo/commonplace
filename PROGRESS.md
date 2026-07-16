@@ -1,0 +1,122 @@
+# PROGRESS
+
+Gate checklist for the Commonplace build. Items are checked only when evidence
+(actual command output) has been produced in-session. Full phase specs live in
+`build-prompt.md`; this file is how a fresh session resumes.
+
+## Phase 0 — Scaffold and fixtures
+- [ ] Tree matches build-prompt layout (public/, tests/, fixtures/, scripts/)
+- [ ] git init done; .gitignore covers node_modules, screenshots/, .DS_Store
+- [ ] CLAUDE.md written, under 40 lines
+- [ ] Fixture has UTF-8 BOM at file start (byte evidence)
+- [ ] Fixture uses CRLF line endings throughout
+- [ ] Fixture has four books
+- [ ] Fixture: title with internal parentheses (Ghalib … (Annotated))
+- [ ] Fixture: author written `(Tolstoy, Leo)`
+- [ ] Fixture: entry with `page N | Location A-B`
+- [ ] Fixture: entry with `Location` only (no page)
+- [ ] Fixture: one multi-line highlight body
+- [ ] Fixture: one `Your Note` entry
+- [ ] Fixture: one `Your Bookmark` entry
+- [ ] Fixture: clipping-limit entry with canonical body
+- [ ] Fixture: overlapping-location re-edited pair (later text longer)
+- [ ] Fixture: one exact duplicate entry
+- [ ] Fixture: one entry with an empty body
+- [ ] Initial commit `phase 0: …`
+
+## Phase 1 — Parser (TDD)
+- [ ] tests/parser.test.js covers every fixture case
+- [ ] Tests shown failing first (node --test output pasted)
+- [ ] Tests shown passing after implementation (output pasted)
+- [ ] parser.js: BOM strip, CRLF normalize, split on `==========`
+- [ ] Author = last parenthetical; titles with internal parens survive
+- [ ] Type detection: Highlight / Note / Bookmark; page optional;
+      `Location A-B` or `Location A`; date → ISO, rawDate kept on failure
+- [ ] Bodies: preserved newlines; clipping-limit and empty counted + dropped;
+      unrecognized retained raw; parser never throws
+- [ ] id = 64-bit FNV-1a hex of title|author|start-end|text (inline impl)
+- [ ] bookKey = lowercased whitespace-collapsed `title|author`
+- [ ] scripts/inspect.mjs prints totals/per-book/skipped; fixture output pasted
+- [ ] Commit `phase 1: …`
+
+## Phase 2 — Data and logic layer (TDD)
+- [ ] dedupe.js: exact id skip tested
+- [ ] dedupe.js: family rule (bookKey + location overlap + containment or
+      ≥0.9 char overlap → longest text wins, tie = latest addedAt) tested
+- [ ] dedupe.js: survivor inherits favorite/hidden from family members
+- [ ] dedupe.js: report shape { newCount, mergedCount, clippingLimitCount,
+      perBook } tested
+- [ ] cycle.js: Fisher–Yates full coverage before any repeat tested
+- [ ] cycle.js: reshuffle on exhaustion, no immediate repeat tested
+- [ ] cycle.js: rebuild on filter change/import preserves unseen-first
+- [ ] db.js: IndexedDB `commonplace` v1, stores highlights (+indexes) and kv
+- [ ] backup.js: versioned envelope; round-trip lossless tested
+- [ ] Idempotency: fixture parsed+merged twice → second newCount === 0
+- [ ] All unit tests green, output pasted
+- [ ] Commit `phase 2: …`
+
+## Phase 3 — Design tokens
+- [ ] DESIGN.md Pass 1: palettes (light paper/ink, dark warm charcoal),
+      type roles (Literata quotes, system UI chrome), spacing scale,
+      three type tiers (≤140 / 141–400 / >400 truncated ~380 + More),
+      signature highlighter swipe (≤400ms, CSS-only, reduced-motion off)
+- [ ] DESIGN.md Pass 2: anti-generic critique visible; banned pairs avoided
+      (#F4F1EA+terracotta, near-black+acid-green)
+- [ ] WCAG AA contrast ratios computed and recorded for both themes
+- [ ] Literata latin woff2 self-hosted in public/fonts/, OFL noted in README
+- [ ] @font-face with font-display: swap
+- [ ] Commit `phase 3: …`
+
+## Phase 4 — UI
+- [ ] Hash routes: #/, #/library, #/book/:key, #/import, #/settings
+- [ ] Quote screen: centered quote, title—author bottom, tap/swipe-left next,
+      type tiers + truncate/More, action row (copy, share+fallback, star, hide)
+- [ ] Hide = instant with undo toast
+- [ ] Filter bottom sheet: All / Favorites / books with counts, multi-toggle,
+      persisted, cycle rebuilds
+- [ ] Library: book list → detail by location.start; diacritic-insensitive search
+- [ ] Import: file input + drag-drop + paste fallback; report format
+      `+38 new · 6 merged · 3 clipping-limit skipped` + per-book; backup nudge
+- [ ] Settings: theme, export/restore backup, storage estimate, about
+- [ ] Onboarding: standalone detection, A2HS instructions with why
+      (separate storage), tab import soft-warned not blocked
+- [ ] Empty states directive; a11y floor (focus, aria-labels, 44px, motion)
+- [ ] window.__seedForTests gated to localhost/127.0.0.1
+- [ ] Smoke test at 390×844 (Playwright or written manual checklist):
+      seed, quote renders, advance ×2, filter toggle, search, light+dark
+      screenshots reviewed against DESIGN.md; evidence pasted
+- [ ] Commit `phase 4: …`
+
+## Phase 5 — PWA and iOS integration
+- [ ] manifest.webmanifest: names, standalone, DESIGN.md colors, 192/512 +
+      maskable icons
+- [ ] Icon SVG master (paper square, Literata C, yellow stroke); 180/192/512/
+      maskable PNGs generated and committed
+- [ ] index.html head: viewport-fit=cover, apple-touch-icon, apple metas,
+      per-scheme theme-color
+- [ ] CSS: 100dvh, safe-area insets, touch-action manipulation, no tap flash
+- [ ] sw.js: versioned cache, full-shell precache, cache-first same-origin,
+      activate cleanup, update toast → SKIP_WAITING
+- [ ] Precache list matches every file in public/ (script-verified, pasted)
+- [ ] Offline reload works (Playwright setOffline or documented manual check)
+- [ ] storage.persist() after first import; result surfaced in Settings
+- [ ] Lighthouse installability if available
+- [ ] Commit `phase 5: …`
+
+## Phase 6 — Adversarial review, README, deploy
+- [ ] Fresh-context review (PRD + build prompt + code only); real findings fixed
+- [ ] Full test suite re-run green after fixes (output pasted)
+- [ ] README: run locally, update ritual, backup habit, app update flow,
+      deploy steps, font license note
+- [ ] Deploy: user chose path; credentials handled by user; live URL confirmed
+      from real output or user — never guessed
+- [ ] Handoff message: URL, install steps, import-inside-app, backup export
+- [ ] Definition of done: every item above checked; final `node --test` green
+      (pasted); inspect.mjs works on fixture; zero runtime deps (grep evidence);
+      onboarding install-first; import idempotent; backup round-trips; offline
+      works; deployed and user-confirmed; final commit (and push if git deploy)
+
+## Decisions and deviations
+- 2026-07-15: Name locked as Commonplace; favorites+hide IN v1; typed notes
+  parsed and stored, not displayed (v2). Per build-prompt resolutions.
+- (log further decisions here as they happen)

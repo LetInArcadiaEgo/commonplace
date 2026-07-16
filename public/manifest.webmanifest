@@ -1,0 +1,7 @@
+{
+  "name": "Commonplace",
+  "short_name": "Commonplace",
+  "display": "standalone",
+  "start_url": "./",
+  "icons": []
+}
