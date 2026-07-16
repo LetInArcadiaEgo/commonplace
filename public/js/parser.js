@@ -61,7 +61,9 @@ export function parseClippings(rawText) {
 
   const normalized = rawText.replace(/^﻿/, '').replace(/\r\n?/g, '\n');
 
-  for (const chunk of normalized.split(/^=+\s*$/m)) {
+  // The separator is a line of exactly ten '=' (Appendix B) — matching any
+  // '='-run would split multi-line bodies containing heading underlines.
+  for (const chunk of normalized.split(/^={10}\s*$/m)) {
     const lines = chunk.split('\n');
     while (lines.length && lines[0].trim() === '') lines.shift();
     if (!lines.length) continue;

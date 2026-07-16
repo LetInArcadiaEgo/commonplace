@@ -73,30 +73,33 @@ export function renderQuote(container, store) {
     })
   );
 
-  // Empty states give direction, not mood.
+  // Empty states give direction, not mood — and name the actual cause.
   if (!h) {
     const anyAtAll = state.highlights.length > 0;
+    let title;
+    let action;
+    if (!anyAtAll) {
+      title = 'No highlights yet — import your My Clippings.txt.';
+      action = el('a', { class: 'btn btn-primary', href: '#/import' }, 'Import highlights');
+    } else if (filterActive) {
+      title = 'Nothing matches your filter.';
+      action = el('button', {
+        class: 'btn btn-primary',
+        type: 'button',
+        onclick: () => store.setFilter({ books: [], favorites: false }),
+      }, 'Show all highlights');
+    } else {
+      title = 'Everything is hidden — unhide highlights from their book pages in the Library.';
+      action = el('a', { class: 'btn btn-primary', href: '#/library' }, 'Open Library');
+    }
     container.append(
       el(
         'section',
         { class: 'screen quote-screen' },
         topbar,
-        el(
-          'div',
-          { class: 'empty-state' },
-          el('p', { class: 'empty-title' },
-            anyAtAll
-              ? 'Nothing matches your filter.'
-              : 'No highlights yet — import your My Clippings.txt.'),
-          anyAtAll
-            ? el('button', {
-                class: 'btn btn-primary',
-                type: 'button',
-                onclick: () =>
-                  store.setFilter({ books: [], favorites: false }),
-              }, 'Show all highlights')
-            : el('a', { class: 'btn btn-primary', href: '#/import' }, 'Import highlights')
-        )
+        el('div', { class: 'empty-state' },
+          el('p', { class: 'empty-title' }, title),
+          action)
       )
     );
     return;
@@ -174,9 +177,10 @@ export function renderQuote(container, store) {
     )
   );
 
-  // Tap anywhere except interactive elements → next quote.
-  stage.addEventListener('click', (e) => {
-    if (e.target.closest('button, a')) return;
+  // Tap anywhere except interactive elements → next quote ("tap anywhere",
+  // PRD §3 — the whole screen advances, not just the central stage).
+  screen.addEventListener('click', (e) => {
+    if (e.target.closest('button, a, input, textarea')) return;
     store.next();
   });
   // Swipe left → next.

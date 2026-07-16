@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { merge, applyMerge } from '../public/js/dedupe.js';
+import { merge, applyMerge, mergeWrites } from '../public/js/dedupe.js';
 import { parseClippings } from '../public/js/parser.js';
 
 // Minimal entry factory mirroring the parser's output shape.
@@ -216,4 +216,52 @@ test('applyMerge preserves flags set between imports (hide survives re-import)',
   const r2 = merge(store, parseClippings(fixture).highlights);
   const store2 = applyMerge(store, r2);
   assert.ok(store2.every((h) => h.hidden === 1), 'hidden flags survive re-import');
+});
+
+// A highlight re-edited twice on-device appends three progressive versions.
+// The DB write set must contain only the FINAL survivor — an intermediate
+// version that won one family and lost the next must never be written.
+const chain = () => {
+  const v1 = entry({
+    text: 'The impediment to action',
+    location: { start: 320, end: 322 },
+    addedAt: '2025-06-08T07:12:09',
+  });
+  const v2 = entry({
+    text: 'The impediment to action advances action.',
+    location: { start: 320, end: 324 },
+    addedAt: '2025-06-08T07:14:00',
+  });
+  const v3 = entry({
+    text: 'The impediment to action advances action. What stands in the way becomes the way.',
+    location: { start: 320, end: 326 },
+    addedAt: '2025-06-08T07:16:30',
+  });
+  return { v1, v2, v3 };
+};
+
+test('mergeWrites: progressive re-edit chain in one batch writes only the final survivor', () => {
+  const { v1, v2, v3 } = chain();
+  const result = merge([], [v1, v2, v3]);
+  const merged = applyMerge([], result);
+  assert.deepEqual(merged.map((h) => h.id), [v3.id], 'memory keeps only v3');
+
+  const { put, removeIds } = mergeWrites(result, merged);
+  assert.deepEqual([...new Set(put.map((e) => e.id))], [v3.id],
+    'stale intermediate v2 must NOT be written to the DB');
+  assert.ok(!removeIds.includes(v3.id), 'final survivor is never deleted');
+});
+
+test('mergeWrites: chain across store + import keeps DB in sync with memory', () => {
+  const { v1, v2, v3 } = chain();
+  const store = [{ ...v1, favorite: 1, hidden: 0 }];
+  const result = merge(store, [v2, v3]);
+  const merged = applyMerge(store, result);
+  assert.deepEqual(merged.map((h) => h.id), [v3.id]);
+  assert.equal(merged[0].favorite, 1, 'flags ride the chain to the final survivor');
+
+  const { put, removeIds } = mergeWrites(result, merged);
+  assert.deepEqual([...new Set(put.map((e) => e.id))], [v3.id]);
+  assert.ok(removeIds.includes(v1.id), 'superseded store entry is deleted');
+  assert.ok(!removeIds.includes(v3.id));
 });

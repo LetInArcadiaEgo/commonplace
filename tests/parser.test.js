@@ -174,3 +174,15 @@ test('missing author parenthetical: title kept whole, author empty, still parsed
   assert.equal(r.highlights[0].title, 'Standalone Title');
   assert.equal(r.highlights[0].author, '');
 });
+
+test('regression: equals-underline inside a body does not split the entry', () => {
+  const raw =
+    'B (A)\r\n- Your Highlight on Location 1-4 | Added on Tuesday, March 4, 2025 11:12:45 PM\r\n\r\nChapter One\r\n====\r\nThe opening passage continues.\r\n==========\r\n';
+  const r = parseClippings(raw);
+  assert.equal(r.highlights.length, 1);
+  assert.equal(
+    r.highlights[0].text,
+    'Chapter One\n====\nThe opening passage continues.'
+  );
+  assert.deepEqual(r.skipped.unrecognized, []);
+});

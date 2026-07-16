@@ -2,7 +2,7 @@
 // Views subscribe; every mutation persists to IndexedDB and emits.
 
 import * as db from './db.js';
-import { merge, applyMerge } from './dedupe.js';
+import { merge, applyMerge, mergeWrites } from './dedupe.js';
 import { buildCycle, next as cycleNext, rebuild } from './cycle.js';
 import { parseClippings } from './parser.js';
 import { exportBackup, importBackup } from './backup.js';
@@ -116,6 +116,8 @@ export function createStore() {
       await db.updateHighlight(id, { hidden: h.hidden });
       syncCycle(true);
       if (hidden && state.currentId === id) advance();
+      // Undoing the hide that emptied the pool must bring a quote back.
+      else if (!hidden && !state.currentId && eligibleIds().length) advance();
       else emit();
     },
 
@@ -155,12 +157,9 @@ export function createStore() {
         clippingLimitCount: parsed.skipped.clippingLimit,
       });
       state.highlights = applyMerge(state.highlights, result);
-      await db.writeHighlights({
-        put: [...result.added, ...result.mergedFamilies.map((f) => f.survivor)],
-        removeIds: result.mergedFamilies.flatMap((f) =>
-          f.replaced.map((r) => r.id)
-        ),
-      });
+      // mergeWrites keeps the DB exactly in sync with memory: a progressive
+      // re-edit chain must not write its superseded intermediate versions.
+      await db.writeHighlights(mergeWrites(result, state.highlights));
       // Notes are stored (exact-id union) but not displayed in v1.
       const noteIds = new Set(state.notes.map((n) => n.id));
       state.notes = [
@@ -169,7 +168,12 @@ export function createStore() {
       ];
       await db.kvSet('notes', state.notes);
       syncCycle(true);
-      if (!state.currentId && eligibleIds().length) advance();
+      // The displayed quote may have been merged away (re-edited highlight);
+      // advance so the screen never strands on a dead id.
+      const currentGone =
+        state.currentId &&
+        !state.highlights.some((h) => h.id === state.currentId);
+      if ((!state.currentId || currentGone) && eligibleIds().length) advance();
       else emit();
       return {
         ...result.report,

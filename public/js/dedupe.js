@@ -136,3 +136,19 @@ export function applyMerge(existing, result) {
   for (const e of result.added) byId.set(e.id, e);
   return [...byId.values()];
 }
+
+// The database write set for a merge. A progressive re-edit chain can make
+// one entry the survivor of an early family and a casualty of a later one —
+// only entries still present in the final merged collection may be written,
+// and nothing in that collection may be deleted.
+export function mergeWrites(result, mergedCollection) {
+  const finalIds = new Set(mergedCollection.map((e) => e.id));
+  const put = [
+    ...result.added,
+    ...result.mergedFamilies.map((f) => f.survivor),
+  ].filter((e) => finalIds.has(e.id));
+  const removeIds = [
+    ...new Set(result.mergedFamilies.flatMap((f) => f.replaced.map((r) => r.id))),
+  ].filter((id) => !finalIds.has(id));
+  return { put, removeIds };
+}

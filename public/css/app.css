@@ -153,6 +153,8 @@ button, a, label, input, textarea {
 }
 .icon-btn:active { background: var(--rule); }
 .icon-btn.is-active { color: var(--ink); }
+/* Active-filter dot: ink, not yellow — the accent is reserved for the
+   star, selection states, and the swipe (DESIGN.md). */
 .icon-btn.is-active::after {
   content: '';
   position: relative;
@@ -161,7 +163,7 @@ button, a, label, input, textarea {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--highlighter);
+  background: var(--ink);
   display: block;
   margin: -6px 0 0;
 }
@@ -496,7 +498,7 @@ button, a, label, input, textarea {
   text-align: center;
   cursor: pointer;
 }
-.drop-zone.is-drag { border-color: var(--ink-muted); background: var(--highlighter-tint); }
+.drop-zone.is-drag { border-color: var(--ink); background: var(--paper); }
 .drop-zone:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
 .drop-icon { color: var(--ink-muted); }
 .drop-title { font-weight: 550; }
@@ -659,7 +661,11 @@ button, a, label, input, textarea {
   font-weight: 650;
   text-decoration: underline;
   text-underline-offset: 3px;
-  min-height: 32px;
+  /* 44px touch floor without inflating the toast visually */
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 var(--s3);
+  margin: calc(-1 * var(--s2)) calc(-1 * var(--s2)) calc(-1 * var(--s2)) 0;
 }
 
 /* ---------- motion discipline ---------- */

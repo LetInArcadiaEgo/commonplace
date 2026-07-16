@@ -137,8 +137,10 @@ export function renderBook(container, store, key) {
       'aria-label': h.hidden ? 'Unhide this highlight' : 'Hide this highlight',
       html: h.hidden ? icons.check : icons.hide,
       onclick: () => {
-        store.setHidden(h.id, !h.hidden);
-        if (!h.hidden) {
+        // Capture intent before setHidden mutates h.hidden synchronously.
+        const hiding = !h.hidden;
+        store.setHidden(h.id, hiding);
+        if (hiding) {
           showToast('Hidden', {
             action: { label: 'Undo', fn: () => store.setHidden(h.id, false) },
           });

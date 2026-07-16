@@ -127,17 +127,39 @@ Gate checklist for the Commonplace build. Items are checked only when evidence
 - [x] Commit `phase 5: …`
 
 ## Phase 6 — Adversarial review, README, deploy
-- [ ] Fresh-context review (PRD + build prompt + code only); real findings fixed
-- [ ] Full test suite re-run green after fixes (output pasted)
-- [ ] README: run locally, update ritual, backup habit, app update flow,
-      deploy steps, font license note
-- [ ] Deploy: user chose path; credentials handled by user; live URL confirmed
-      from real output or user — never guessed
+- [x] Fresh-context review: 4 reviewer agents (data/UI/PWA/logic lenses,
+      reading only PRD + build prompt + shipped code) + a skeptic verifier
+      per finding. 13 confirmed findings (8 distinct), 0 refuted, all fixed:
+      1. HIGH store.js: progressive re-edit chain wrote superseded
+         intermediate survivor to IDB (memory/DB divergence) → new pure
+         mergeWrites() in dedupe.js, regression-tested (chain in one batch
+         and across store+import)
+      2. parser.js: separator matched any '='-run, corrupting bodies with
+         heading underlines → /^={10}\s*$/m, regression-tested
+      3. library.js: hide/unhide toast inverted (setHidden mutates before
+         the check) → capture intent first
+      4. store.js: undo-hide that emptied the pool left empty state stuck
+         → advance on unhide when currentId null
+      5. store.js: import that merges away the displayed quote stranded a
+         dead currentId → advance when current id vanishes
+      6. quote.js: tap-to-advance only on center stage → whole screen
+         (PRD "tap anywhere"), interactive elements excluded
+      7. quote.js: all-hidden empty state blamed the filter with a no-op
+         button → dedicated message + Library link
+      8. app.css: toast Undo/Reload under 44px floor → 44px min target;
+         yellow leaked into filter-active dot + drag state → ink/paper
+- [x] Full suite re-run after fixes: 47 pass / 0 fail (new tests shown
+      failing first); smoke 14/14; offline re-verified
+- [x] README: run locally, install steps, update ritual, backup habit,
+      app update flow, deploy steps, font license note
+- [ ] Deploy: user chose wrangler direct upload (least user effort);
+      awaiting the one-click OAuth approval — credentials are the user's
 - [ ] Handoff message: URL, install steps, import-inside-app, backup export
 - [ ] Definition of done: every item above checked; final `node --test` green
-      (pasted); inspect.mjs works on fixture; zero runtime deps (grep evidence);
+      (pasted); inspect.mjs works on fixture; zero runtime deps (grep: no
+      external URLs, no node_modules refs, all imports relative — PASS);
       onboarding install-first; import idempotent; backup round-trips; offline
-      works; deployed and user-confirmed; final commit (and push if git deploy)
+      works; deployed and user-confirmed; final commit
 
 ## Decisions and deviations
 - 2026-07-15: Name locked as Commonplace; favorites+hide IN v1; typed notes
