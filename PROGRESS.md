@@ -41,21 +41,24 @@ Gate checklist for the Commonplace build. Items are checked only when evidence
       (11 entries, 7 highlights / 4 books, 1 note, 1/1/1 skipped, 0 unrecognized)
 - [x] Commit `phase 1: …`
 
-## Phase 2 — Data and logic layer (TDD)
-- [ ] dedupe.js: exact id skip tested
-- [ ] dedupe.js: family rule (bookKey + location overlap + containment or
-      ≥0.9 char overlap → longest text wins, tie = latest addedAt) tested
-- [ ] dedupe.js: survivor inherits favorite/hidden from family members
-- [ ] dedupe.js: report shape { newCount, mergedCount, clippingLimitCount,
-      perBook } tested
-- [ ] cycle.js: Fisher–Yates full coverage before any repeat tested
-- [ ] cycle.js: reshuffle on exhaustion, no immediate repeat tested
-- [ ] cycle.js: rebuild on filter change/import preserves unseen-first
-- [ ] db.js: IndexedDB `commonplace` v1, stores highlights (+indexes) and kv
-- [ ] backup.js: versioned envelope; round-trip lossless tested
-- [ ] Idempotency: fixture parsed+merged twice → second newCount === 0
-- [ ] All unit tests green, output pasted
-- [ ] Commit `phase 2: …`
+## Phase 2 — Data and logic layer (TDD) — DONE
+- [x] dedupe.js: exact id skip tested (store + within-batch)
+- [x] dedupe.js: family rule (bookKey + location overlap + containment or
+      ≥0.9 bigram-Dice char overlap → longest text wins, tie = latest
+      addedAt, null addedAt loses) tested
+- [x] dedupe.js: survivor inherits favorite/hidden from family members
+- [x] dedupe.js: report shape { newCount, mergedCount, clippingLimitCount,
+      perBook } tested; applyMerge pure helper for consumers
+- [x] cycle.js: Fisher–Yates full coverage before any repeat tested
+- [x] cycle.js: reshuffle on exhaustion, no immediate repeat (50 PRNG seeds)
+- [x] cycle.js: rebuild preserves unseen-first incl. new ids; removed drop out
+- [x] db.js: IndexedDB `commonplace` v1, highlights (bookKey/hidden indexes)
+      + kv; short txns; flags stored 0/1 (booleans invalid as IDB index keys)
+- [x] backup.js: versioned envelope; round-trip lossless; rejects bad payloads
+- [x] Idempotency: fixture parsed+merged twice → second newCount === 0;
+      hidden flags survive re-import
+- [x] All unit tests green: 44 pass / 0 fail (shown failing first: 18/3 suites)
+- [x] Commit `phase 2: …`
 
 ## Phase 3 — Design tokens
 - [ ] DESIGN.md Pass 1: palettes (light paper/ink, dark warm charcoal),
