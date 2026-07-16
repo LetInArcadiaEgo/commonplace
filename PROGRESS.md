@@ -60,17 +60,19 @@ Gate checklist for the Commonplace build. Items are checked only when evidence
 - [x] All unit tests green: 44 pass / 0 fail (shown failing first: 18/3 suites)
 - [x] Commit `phase 2: …`
 
-## Phase 3 — Design tokens
-- [ ] DESIGN.md Pass 1: palettes (light paper/ink, dark warm charcoal),
+## Phase 3 — Design tokens — DONE
+- [x] DESIGN.md Pass 1: palettes (light paper/ink, dark warm charcoal),
       type roles (Literata quotes, system UI chrome), spacing scale,
       three type tiers (≤140 / 141–400 / >400 truncated ~380 + More),
-      signature highlighter swipe (≤400ms, CSS-only, reduced-motion off)
-- [ ] DESIGN.md Pass 2: anti-generic critique visible; banned pairs avoided
-      (#F4F1EA+terracotta, near-black+acid-green)
-- [ ] WCAG AA contrast ratios computed and recorded for both themes
-- [ ] Literata latin woff2 self-hosted in public/fonts/, OFL noted in README
-- [ ] @font-face with font-display: swap
-- [ ] Commit `phase 3: …`
+      signature highlighter swipe (400ms total, CSS-only, reduced-motion off)
+- [x] DESIGN.md Pass 2: critique visible with 3 real revisions (paper moved
+      off banned-cream lookalike; both muted inks darkened/lightened for AA);
+      banned pairs avoided; accent discipline verified
+- [x] WCAG AA contrast: 8 pairs computed by script, all PASS (recorded table)
+- [x] Literata variable latin woff2 (roman+italic, ~110KB each) self-hosted
+      in public/fonts/ with OFL.txt; license noted in README
+- [x] @font-face with font-display: swap in app.css, plus full token layer
+- [x] Commit `phase 3: …`
 
 ## Phase 4 — UI
 - [ ] Hash routes: #/, #/library, #/book/:key, #/import, #/settings
@@ -129,4 +131,8 @@ Gate checklist for the Commonplace build. Items are checked only when evidence
   in public/ references it.
 - 2026-07-15: addedAt is naive local ISO ("2025-03-04T23:12:45", no zone) —
   parsed by explicit regex because Safari's Date.parse rejects Kindle's format.
+- 2026-07-15: googlefonts/literata GitHub repo ships only full-glyph-set
+  woff2 (~396KB each); took the latin-subset variable woff2 from Google
+  Fonts' own served files instead (~110KB each, same upstream project,
+  same OFL). Dev-time download only; runtime is fully self-hosted.
 - (log further decisions here as they happen)

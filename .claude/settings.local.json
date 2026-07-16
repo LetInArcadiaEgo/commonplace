@@ -10,7 +10,11 @@
       "Bash(git add *)",
       "Bash(git commit -m 'phase 0: scaffold, gitignore, docs, and full-coverage Kindle fixture *)",
       "Bash(node --test tests/)",
-      "Bash(node scripts/inspect.mjs fixtures/MyClippings.sample.txt)"
+      "Bash(node scripts/inspect.mjs fixtures/MyClippings.sample.txt)",
+      "Bash(python3 -c \"import fontTools; print\\('fonttools', fontTools.version\\)\")",
+      "Bash(pip3 --version)",
+      "Bash(curl -s -A 'Mozilla/5.0 \\(Macintosh; Intel Mac OS X 10_15_7\\) AppleWebKit/537.36 \\(KHTML, like Gecko\\) Chrome/126.0 Safari/537.36' 'https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=swap' -o /private/tmp/claude-501/-Users-saad-Code-commonplace/ac447db1-36b5-48cb-9891-8ae6ad43a4a9/scratchpad/literata.css)",
+      "Bash(node /private/tmp/claude-501/-Users-saad-Code-commonplace/ac447db1-36b5-48cb-9891-8ae6ad43a4a9/scratchpad/contrast.mjs '[ *)"
     ]
   }
 }
